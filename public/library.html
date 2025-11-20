@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../assets/css/adminlte.min.css">
+    <link rel="stylesheet" href="../assets/fontawesome-free/css/all.min.css">
+    <style>
+        #message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <!-- Left navbar links -->
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                </li>
+            </ul>
+
+            <!-- Right navbar links -->
+            <ul class="navbar-nav ml-auto">
+                <!-- Navbar Search -->
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="navbar-search" href="#" role="button">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    <div class="navbar-search-block">
+                        <form class="form-inline">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-navbar" type="search" placeholder="Search"
+                                    aria-label="Search">
+                                <div class="input-group-append">
+                                    <button class="btn btn-navbar" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                    <button class="btn btn-navbar" type="button" data-widget="navbar-search">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+        <!-- /.navbar -->
+
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-link">
+                <span class="brand-text font-weight-light">SwaviLTE 007</span>
+            </a>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Sidebar user panel (optional) -->
+
+
+                <!-- SidebarSearch Form -->
+                <div class="form-inline">
+                    <div class="input-group" data-widget="sidebar-search">
+                        <input class="form-control form-control-sidebar" type="search" placeholder="Search"
+                            aria-label="Search">
+                        <div class="input-group-append">
+                            <button class="btn btn-sidebar">
+                                <i class="fas fa-search fa-fw"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Menu -->
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
+                        data-accordion="false">
+                        <li class="nav-header">LMS</li>
+                        <li class="nav-item">
+                            <a href="book.html" class="nav-link">
+                                <i class="nav-icon fas fa-book"></i>
+                                <p>
+                                    Books
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="member.html" class="nav-link">
+                                <i class="nav-icon far fa-plus-square"></i>
+                                <p>
+                                    Members
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="library.html" class="nav-link">
+                                <i class="nav-icon fas fa-columns"></i>
+                                <p>
+                                    Library
+                                </p>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- /.sidebar-menu -->
+            </div>
+            <!-- /.sidebar -->
+        </aside>
+
+
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper">
+            <!-- Content Header (Page header) -->
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1 class="m-0">Dashboard</h1>
+                        </div><!-- /.col -->
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">Dashboard v1</li>
+                            </ol>
+                        </div><!-- /.col -->
+                    </div><!-- /.row -->
+                </div><!-- /.container-fluid -->
+            </div>
+            <!-- /.content-header -->
+
+            <!-- Main content -->
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- left column -->
+                        <div class="col-md-6">
+                            <div id="message">
+
+                            </div>
+                            <!-- general form elements -->
+                            <div class="card card-primary">
+                                <div class="card-header">
+                                    <h3 class="card-title">Borrow Book</h3>
+                                </div>
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form id="borrowForm">
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label>Member Name</label>
+                                            <select class="form-control" name="member_id" id="memberId" required>
+                                                <option value="">Loading...</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Book Name</label>
+                                            <select class="form-control" name="book_id" id="bookId" required>
+                                                <option value="">Loading...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <!-- /.card -->
+                        </div>
+                        <!--/.col (left) -->
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Currently Borrowed Books</h3>
+                                </div>
+                                <!-- /.card-header -->
+                                <div class="card-body">
+                                    <table class="table table-bordered" id="borrowTable">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 10px">#</th>
+                                                <th>Member Name</th>
+                                                <th>Book Title</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+            <!-- /.content -->
+        </div>
+        <!-- /.content-wrapper -->
+
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2014-2025 <a href="https://adminlte.io">Swaviman.io</a>.</strong>
+            All rights reserved.
+            <div class="float-right d-none d-sm-inline-block">
+                <b>Version</b> 3.2.0
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="../assets/jquery/jquery.min.js"></script>
+    <script src="../assets/jquery/jquery-ui.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/adminlte.js"></script>
+    <script>
+        $(document).ready(function () {
+            function loadMembers() {
+                $.get('member-handler.php?action=list-dropdown', function (response) {
+                    if (response.status === 'success') {
+                        let options = '<option value="">-- Select Member --</option>';
+                        $.each(response.data, function (index, member) {
+                            options += `<option value="${member.member_id}">${member.name}</option>`;
+                        });
+                        $('#memberId').html(options);
+                    }
+                }, 'json');
+            }
+
+            function loadBooks() {
+                $.get('book-handler.php?action=list-dropdown', function (response) {
+                    if (response.status === 'success') {
+                        let options = '<option value="">-- Select Book --</option>';
+                        $.each(response.data, function (index, book) {
+                            options += `<option value="${book.book_id}">${book.title}</option>`;
+                        });
+                        $('#bookId').html(options);
+                    }
+                }, 'json');
+            }
+
+            function loadBorrowedBooks() {
+                $.get('library-handler.php?action=list', function (html) {
+                    $('#borrowTable tbody').html(html);
+                });
+            }
+            loadMembers();
+            loadBooks();
+            loadBorrowedBooks();
+
+            $('#borrowForm').on('submit', function (e) {
+                e.preventDefault();
+
+                $.post('library-handler.php?action=borrow', $(this).serialize(), function (response) {
+                    $('#message').removeClass('success error');
+
+                    if (response.status === 'success') {
+                        $('#message').addClass('success').text(response.message).show();
+                        $('#borrowForm')[0].reset();
+                        loadBooks();
+                        loadBorrowedBooks();
+                    } else {
+                        let html = '<ul class="error-list">';
+                        $.each(response.errors, function (_, msgs) {
+                            $.each(msgs, function (_, msg) {
+                                html += '<li>' + msg + '</li>';
+                            });
+                        });
+                        html += '</ul>';
+                        $('#message').addClass('error').html(html).show();
+                    }
+                }, 'json');
+            });
+
+            // Return book using window function
+            window.returnBook = function (borrowId) {
+                if (!confirm("Are you sure you want to return this book?")) return;
+
+                $.post('library-handler.php?action=return', { borrow_id: borrowId }, function (response) {
+                    if (response.status === 'success') {
+                        $('#message').addClass('success').text(response.message).show();
+                        loadBooks(); // Refresh available books
+                        loadBorrowedBooks(); // Refresh table
+                    } else {
+                        alert('Error: ' + response.errors.general[0]);
+                    }
+                }, 'json');
+            };
+        })
+    </script>
+</body>
+
+</html>
